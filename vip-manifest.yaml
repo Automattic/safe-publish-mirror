@@ -1,0 +1,72 @@
+manifest_version: 2
+manifest_kind: vip-integration-handoff
+
+integration:
+  slug: safe-publish-mirror
+  display_name: Safe Publish Mirror [Experimental]
+  summary: Mirror published content from one WordPress site to another as drafts, over an HMAC-authenticated channel.
+  partner:
+    name: Stark Industries
+    support_contact: vip-integrations@starkindustries.com
+
+documentation:
+  public_url: https://github.com/Automattic/safe-publish-mirror/blob/main/README.md
+  support_url: https://github.com/Automattic/safe-publish-mirror/blob/main/docs/vip-integration.md
+
+runtime:
+  wordpress_plugin:
+    folder: safe-publish-mirror
+    entry_file: safe-publish-mirror.php
+    php_namespace: 'Automattic\SafePublishMirror'
+    scope: site
+
+runtime_config:
+  fields:
+    - key: connected_site_url
+      label: Connected site URL
+      type: url
+      required: true
+      help: The connected peer site. On import it is the source to pull from; on export it is the allowed destination origin.
+    - key: sync_mode
+      label: Sync mode
+      type: enum
+      required: true
+      values:
+        - export
+        - import
+      value_labels:
+        export: Export (serves content)
+        import: Import (pulls content)
+      help: Role of this site in the sync pair.
+    - key: shared_secret
+      label: Shared secret
+      type: secret
+      required: true
+      help: HMAC-SHA256 shared secret used to authenticate the source/destination handshake. Stored encrypted.
+
+telemetry:
+  prefix: safepublishmirror_
+  default_properties:
+    - plugin_version
+  events:
+    - name: safepublishmirror_catalog_listed
+      type: tracks
+      trigger: The source catalog endpoint serves a page of posts to the authenticated peer.
+      properties:
+        - post_type
+        - count
+      note: Lets support see catalog usage on the source without exposing content, URLs, or credentials.
+    - name: safepublishmirror_import_completed
+      type: tracks
+      trigger: A destination import run finishes.
+      properties:
+        - created
+        - updated
+        - failed
+      note: Lets support see import volume and failure counts without exposing imported content.
+
+release:
+  plugin_version: 1.0.0
+  version_strategy: latest
+  migration_required: false
+  changelog: Initial VIP handoff for the Safe Publish Mirror reconstruction integration.
