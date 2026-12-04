@@ -13,7 +13,7 @@ namespace Automattic\SafePublishMirror;
  * event properties.
  */
 final class Telemetry {
-	public const EVENT_PREFIX = 'safe_publish_mirror_';
+	public const EVENT_PREFIX = 'safepublishmirror_';
 
 	// Event names (auto-prefixed with EVENT_PREFIX by the VIP client). Only
 	// bounded, non-identifying metadata is ever attached — never secrets,
