@@ -109,19 +109,18 @@ are wired in.
 Telemetry uses the helper in `inc/class-telemetry.php`, which wraps the VIP
 Telemetry API (Tracks events only, no Stats) behind a `class_exists` guard so
 environments without VIP MU plugins no-op. Event names are prefixed with
-`safe_publish_mirror_`, and every event carries `plugin_version` as a default
+`safepublishmirror_`, and every event carries `plugin_version` as a default
 property. Never include secrets, raw content, URLs, email addresses, or
 customer credentials in event properties.
 
 | Name | Type | Trigger | Properties |
 | --- | --- | --- | --- |
-| `safe_publish_mirror_catalog_listed` | Tracks | The source catalog endpoint serves a page of posts to the authenticated peer. | `post_type`, `count` |
-| `safe_publish_mirror_import_completed` | Tracks | A destination import run finishes. | `created`, `updated`, `failed` |
+| `safepublishmirror_catalog_listed` | Tracks | The source catalog endpoint serves a page of posts to the authenticated peer. | `post_type`, `count` |
+| `safepublishmirror_import_completed` | Tracks | A destination import run finishes. | `created`, `updated`, `failed` |
 
 ## WordPress surfaces
 
-The manifest ([`vip-handoff.yaml`](../vip-handoff.yaml)) is the authoritative
-list. In summary, the integration introduces:
+The integration introduces:
 
 - **REST route:** `GET /wp-json/safe-publish-mirror/v1/catalog/posts` (export
   role, HMAC-gated). It also registers `author_email` and embedded-media
@@ -147,7 +146,7 @@ list. In summary, the integration introduces:
 ## Support
 
 - Customer / administrator documentation: see the `documentation.public_url`
-  in [`vip-handoff.yaml`](../vip-handoff.yaml).
+  in [`vip-manifest.yaml`](../vip-manifest.yaml).
 - Config schema and WordPress surfaces: this document and the manifest.
 - Conformance status: run `a8c-integration validate` (or
   `composer run validate-integration`).
