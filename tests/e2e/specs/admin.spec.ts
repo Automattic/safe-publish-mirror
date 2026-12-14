@@ -23,10 +23,17 @@ test.describe('Admin Dashboard', () => {
         }
     });
 
-    test('Log Out', async ({ page }) => {
+    test('Log Out', async ({ page, context }) => {
+        // Log out of a session of this test's own. With the shared session's
+        // cookies still in place, a login that doesn't go through would leave
+        // them in use, and logging out would end the session for every test
+        // that runs after this one.
+        await context.clearCookies({ name: /^wordpress_/u });
+
         const loginPage = new LoginPage(page);
         await loginPage.visit();
         await loginPage.login('vipgo', 'password', true);
+        await expect(page).toHaveURL((url) => url.pathname.includes('/wp-admin/'));
 
         const adminPage = new AdminPage(page);
         await adminPage.visit();
